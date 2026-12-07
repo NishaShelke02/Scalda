@@ -1,0 +1,374 @@
+
+/* =========================================
+   SCALDA - TRANSPARENT STICKY NAVBAR
+========================================= */
+
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 9999;
+  transition: background 0.35s ease, box-shadow 0.35s ease;
+}
+
+.navbar-container {
+  width: 92%;
+  max-width: 1500px;
+  min-height: 105px;
+  margin: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 30px;
+  transition: min-height 0.35s ease;
+}
+
+/* Logo */
+
+.brand {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.navbar-logo {
+  width: 190px;
+  height: auto;
+  object-fit: contain;
+  transition: width 0.35s ease;
+}
+
+/* Transparent Navbar */
+
+.navbar-transparent {
+  background: transparent;
+  box-shadow: none;
+}
+
+.navbar-transparent .navbar-container {
+  min-height: 110px;
+}
+
+.navbar-transparent .nav-list > li > a,
+.navbar-transparent .dropdown-toggle {
+  color: #ffffff;
+}
+
+/* Scrolled Navbar */
+
+.navbar-scrolled {
+  background: #ffffff;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.09);
+}
+
+.navbar-scrolled .navbar-container {
+  min-height: 82px;
+}
+
+.navbar-scrolled .navbar-logo {
+  width: 165px;
+}
+
+.navbar-scrolled .nav-list > li > a,
+.navbar-scrolled .dropdown-toggle {
+  color: #1b2b59;
+}
+
+/* Navigation */
+
+.nav-links {
+  display: flex;
+  align-items: center;
+}
+
+.nav-list {
+  display: flex;
+  align-items: center;
+  gap: 34px;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.nav-list li {
+  position: relative;
+}
+
+.nav-list > li > a,
+.dropdown-toggle {
+  font-family: var(--font-body), sans-serif;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+  text-decoration: none;
+  text-transform: uppercase;
+  white-space: nowrap;
+  transition: color 0.3s ease;
+}
+
+.nav-list > li > a:not(.nav-contact-btn) {
+  display: inline-block;
+  position: relative;
+  padding: 12px 0;
+}
+
+/* Hover Underline */
+
+.nav-list > li > a:not(.nav-contact-btn)::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 5px;
+  width: 0;
+  height: 2px;
+  background: #e87532;
+  transition: width 0.3s ease;
+}
+
+.nav-list > li > a:not(.nav-contact-btn):hover::after {
+  width: 100%;
+}
+
+.nav-list > li > a:hover,
+.dropdown-toggle:hover {
+  color: #e87532 !important;
+}
+
+/* Dropdown Toggle */
+
+.dropdown-toggle {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 12px 0;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+}
+
+.dropdown-toggle svg {
+  transition: transform 0.3s ease;
+}
+
+.nav-dropdown:hover .dropdown-toggle svg {
+  transform: rotate(180deg);
+}
+
+/* Dropdown Menu */
+
+.dropdown-menu {
+  position: absolute;
+  top: calc(100% + 20px);
+  left: 0;
+  min-width: 270px;
+  padding: 10px 0;
+  margin: 0;
+  list-style: none;
+  background: #ffffff;
+  border-radius: 8px;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.14);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(10px);
+  transition: all 0.25s ease;
+}
+
+.nav-dropdown:hover .dropdown-menu,
+.dropdown-menu.show {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.dropdown-menu li a {
+  display: block;
+  padding: 13px 18px;
+  color: #1b2b59;
+  font-family: var(--font-body), sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  text-transform: none;
+  white-space: normal;
+  transition: all 0.25s ease;
+}
+
+.dropdown-menu li a:hover {
+  color: #e87532;
+  background: #f5f6f9;
+  padding-left: 24px;
+}
+
+/* Contact Button */
+
+.nav-list > li > a.nav-contact-btn {
+  display: inline-block;
+  padding: 15px 27px;
+  border-radius: 40px;
+  background: #e87532;
+  color: #ffffff !important;
+  transition: all 0.3s ease;
+}
+
+.nav-list > li > a.nav-contact-btn:hover {
+  background: #1b2b59;
+  transform: translateY(-2px);
+}
+
+/* Mobile Menu Button */
+
+.mobile-menu-btn {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 5px;
+  border: none;
+  background: transparent;
+  color: #ffffff;
+  cursor: pointer;
+}
+
+.navbar-scrolled .mobile-menu-btn {
+  color: #1b2b59;
+}
+
+/* =========================================
+   TABLET
+========================================= */
+
+@media (max-width: 1200px) {
+  .navbar-container {
+    width: 95%;
+  }
+
+  .nav-list {
+    gap: 19px;
+  }
+
+  .nav-list > li > a,
+  .dropdown-toggle {
+    font-size: 12px;
+  }
+
+  .navbar-logo {
+    width: 155px;
+  }
+}
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 900px) {
+  .navbar-container,
+  .navbar-transparent .navbar-container {
+    min-height: 80px;
+  }
+
+  .navbar-scrolled .navbar-container {
+    min-height: 72px;
+  }
+
+  .navbar-logo,
+  .navbar-scrolled .navbar-logo {
+    width: 150px;
+  }
+
+  .mobile-menu-btn {
+    display: flex;
+    z-index: 10001;
+  }
+
+  .nav-links {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    display: block;
+    padding: 0 5%;
+    background: #ffffff;
+    box-shadow: 0 12px 25px rgba(0, 0, 0, 0.10);
+    max-height: calc(100vh - 75px);
+    overflow-y: auto;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-10px);
+    transition: all 0.3s ease;
+  }
+
+  .nav-links.active {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+  }
+
+  .nav-list {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    padding: 12px 0 22px;
+  }
+
+  .nav-list > li {
+    width: 100%;
+    border-bottom: 1px solid #eeeeee;
+  }
+
+  .nav-list > li > a,
+  .navbar-transparent .nav-list > li > a,
+  .navbar-scrolled .nav-list > li > a,
+  .dropdown-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    padding: 16px 0;
+    color: #1b2b59;
+    font-size: 14px;
+  }
+
+  .nav-list > li > a:not(.nav-contact-btn)::after {
+    display: none;
+  }
+
+  .nav-dropdown {
+    width: 100%;
+  }
+
+  .dropdown-toggle {
+    border: none;
+    background: transparent;
+  }
+
+  .dropdown-menu {
+    position: static;
+    display: none;
+    min-width: 100%;
+    padding: 0;
+    margin: 0 0 10px;
+    border-radius: 5px;
+    box-shadow: none;
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+    background: #f6f7fa;
+  }
+
+  .dropdown-menu.show {
+    display: block;
+  }
+
+  .dropdown-menu li a {
+    padding: 13px 15px;
+    font-size: 13px;
+  }
+
+  .nav-list > li > a.nav-contact-btn {
+    display: inline-block;
+    width: fit-content;
+    margin: 15px 0;
+    padding: 13px 25px;
+  }
+}

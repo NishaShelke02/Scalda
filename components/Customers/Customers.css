@@ -1,0 +1,234 @@
+
+/* =========================================
+   SCALDA – OUR CUSTOMERS
+   Premium Customer Logo Section
+========================================= */
+
+.customers-section {
+  --customer-navy: #1b2b59;
+  --customer-orange: #e87532;
+
+  position: relative;
+  width: 100%;
+  padding: 95px 0;
+  overflow: hidden;
+  background: #ffffff;
+}
+
+.customers-container {
+  width: 100%;
+  max-width: 1500px;
+  margin: auto;
+  padding: 0 5%;
+}
+
+/* Heading */
+
+.customers-heading {
+  max-width: 760px;
+  margin: 0 auto 55px;
+  text-align: center;
+}
+
+.customers-label {
+  display: inline-block;
+  margin-bottom: 16px;
+  color: var(--customer-orange);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 3px;
+}
+
+.customers-heading h2 {
+  margin: 0 0 16px;
+  color: var(--customer-navy);
+  font-size: clamp(32px, 4vw, 48px);
+  font-weight: 800;
+  letter-spacing: -1.5px;
+}
+
+.customers-heading h2 span {
+  color: var(--customer-orange);
+}
+
+.customers-heading p {
+  max-width: 650px;
+  margin: auto;
+  color: #68738a;
+  font-size: 15px;
+  line-height: 1.8;
+}
+
+/* Logo grid */
+
+.customers-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+}
+
+/* Logo card */
+
+.customer-logo-card {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 175px;
+  padding: 25px;
+  overflow: hidden;
+  background: #ffffff;
+  border: 1px solid #e9edf3;
+  border-radius: 12px;
+  box-shadow: 0 8px 25px rgba(27, 43, 89, 0.045);
+  transition: all 0.4s ease;
+}
+
+.customer-logo-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 0;
+  height: 3px;
+  background: var(--customer-orange);
+  transition: width 0.4s ease;
+}
+
+.customer-logo-card:hover {
+  transform: translateY(-7px);
+  border-color: rgba(232, 117, 50, 0.45);
+  box-shadow: 0 18px 40px rgba(27, 43, 89, 0.11);
+}
+
+.customer-logo-card:hover::before {
+  width: 100%;
+}
+
+/* Logo image */
+
+.customer-logo-image {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 110px;
+}
+
+.customer-logo {
+  display: block;
+  width: 100%;
+  max-width: 220px;
+  height: 100px;
+  object-fit: contain;
+  filter: grayscale(100%);
+  opacity: 0.72;
+  transition: all 0.45s ease;
+}
+
+.customer-logo-card:hover .customer-logo {
+  filter: grayscale(0%);
+  opacity: 1;
+  transform: scale(1.07);
+}
+
+/* Bottom text */
+
+.customers-footer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 22px;
+  margin-top: 45px;
+}
+
+.customers-footer p {
+  margin: 0;
+  color: var(--customer-navy);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-align: center;
+}
+
+.customers-footer-line {
+  width: 55px;
+  height: 2px;
+  background: var(--customer-orange);
+}
+
+/* Tablet */
+
+@media (max-width: 900px) {
+  .customers-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .customer-logo-card {
+    min-height: 150px;
+  }
+}
+
+/* Mobile */
+
+@media (max-width: 550px) {
+  .customers-section {
+    padding: 65px 0;
+  }
+
+  .customers-container {
+    padding: 0 18px;
+  }
+
+  .customers-heading {
+    margin-bottom: 35px;
+  }
+
+  .customers-heading h2 {
+    font-size: 31px;
+  }
+
+  .customers-heading p {
+    font-size: 14px;
+  }
+
+  .customers-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .customer-logo-card {
+    min-height: 115px;
+    padding: 12px;
+  }
+
+  .customer-logo-image {
+    height: 80px;
+  }
+
+  .customer-logo {
+    height: 75px;
+  }
+
+  .customers-footer {
+    gap: 10px;
+  }
+
+  .customers-footer-line {
+    width: 20px;
+  }
+
+  .customers-footer p {
+    font-size: 10px;
+    line-height: 1.6;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .customers-section *,
+  .customers-section *::before,
+  .customers-section *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

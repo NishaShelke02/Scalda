@@ -1,0 +1,503 @@
+
+/* =====================================
+   SCALDA - PREMIUM HERO SLIDER
+===================================== */
+
+.home-hero-slider {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  height: 780px;
+  max-height: 950px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  background: #101d3d;
+  color: #ffffff;
+}
+
+/* Background Images */
+
+.slider-background {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+.slider-image {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 1.2s ease, visibility 1.2s ease;
+  overflow: hidden;
+}
+
+.slider-image-active {
+  opacity: 1;
+  visibility: visible;
+  z-index: 1;
+}
+
+.hero-slide-img {
+  object-fit: cover;
+  object-position: center;
+  transform: scale(1.12);
+  transition: transform 6s ease;
+}
+
+.slider-image-active .hero-slide-img {
+  transform: scale(1);
+}
+
+/* Dark Image Overlay */
+
+.slider-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  background: linear-gradient(
+    90deg,
+    rgba(10, 22, 48, 0.88) 0%,
+    rgba(17, 33, 68, 0.72) 48%,
+    rgba(17, 33, 68, 0.22) 100%
+  );
+}
+
+/* Main Container */
+
+.slider-container {
+  position: relative;
+  z-index: 3;
+  width: 100%;
+  max-width: 1400px;
+  margin: auto;
+  padding: 150px 65px 50px;
+}
+
+/* Slider Content */
+
+.slider-content {
+  max-width: 850px;
+  animation: sliderContentEnter 0.9s ease both;
+}
+
+@keyframes sliderContentEnter {
+  from {
+    opacity: 0;
+    transform: translateY(45px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Label */
+
+.slider-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 13px;
+  color: #ffffff;
+  font-family: var(--font-body), sans-serif;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 2.5px;
+  margin-bottom: 28px;
+}
+
+.label-line {
+  display: inline-block;
+  width: 38px;
+  height: 3px;
+  background: #e87532;
+}
+
+/* Heading */
+
+.slider-content h1 {
+  color: #ffffff;
+  font-family: var(--font-heading), sans-serif;
+  font-size: clamp(45px, 6.2vw, 78px);
+  font-weight: 800;
+  line-height: 1.12;
+  letter-spacing: -2px;
+  margin: 0 0 25px;
+  max-width: 900px;
+}
+
+.slider-content h1 span {
+  color: #e87532;
+}
+
+/* Description */
+
+.slider-content > p {
+  max-width: 650px;
+  color: #e5e9f2;
+  font-family: var(--font-body), sans-serif;
+  font-size: 17px;
+  line-height: 1.8;
+  margin-bottom: 35px;
+}
+
+/* Buttons */
+
+.slider-buttons {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 17px;
+}
+
+.slider-primary-btn,
+.slider-outline-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+  min-height: 55px;
+  padding: 15px 27px;
+  text-decoration: none;
+  font-family: var(--font-body), sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  transition: all 0.3s ease;
+}
+
+.slider-primary-btn {
+  color: #ffffff;
+  background: #e87532;
+}
+
+.slider-primary-btn:hover {
+  background: #ffffff;
+  color: #1b2b59;
+  transform: translateY(-4px);
+}
+
+.slider-primary-btn span {
+  font-size: 20px;
+}
+
+.slider-outline-btn {
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.75);
+}
+
+.slider-outline-btn:hover {
+  color: #1b2b59;
+  background: #ffffff;
+  transform: translateY(-4px);
+}
+
+/* Bottom Content */
+
+.slider-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 35px;
+  margin-top: 85px;
+  padding-top: 25px;
+  border-top: 1px solid rgba(255, 255, 255, 0.25);
+}
+
+.slider-company {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 250px;
+}
+
+.slider-company span {
+  color: #ffffff;
+  font-family: var(--font-body), sans-serif;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.8px;
+}
+
+/* Progress Bars */
+
+.slider-progress {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  flex: 1;
+  max-width: 400px;
+}
+
+.progress-item {
+  position: relative;
+  width: 100%;
+  height: 4px;
+  padding: 0;
+  border: none;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.35);
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.progress-fill {
+  position: absolute;
+  inset: 0;
+  background: #e87532;
+  transform: scaleX(0);
+  transform-origin: left;
+}
+
+.progress-active .progress-fill {
+  animation: progressAnimation 5s linear forwards;
+}
+
+@keyframes progressAnimation {
+  from {
+    transform: scaleX(0);
+  }
+
+  to {
+    transform: scaleX(1);
+  }
+}
+
+/* Slide Counter */
+
+.slider-count {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  white-space: nowrap;
+  font-family: var(--font-body), sans-serif;
+}
+
+.slider-count strong {
+  color: #e87532;
+  font-size: 25px;
+}
+
+.slider-count span {
+  color: #ffffff;
+  font-size: 13px;
+}
+
+/* Navigation Arrows */
+
+.slider-arrow {
+  position: absolute;
+  top: 50%;
+  z-index: 5;
+  width: 52px;
+  height: 52px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.10);
+  color: #ffffff;
+  font-size: 25px;
+  cursor: pointer;
+  transform: translateY(-50%);
+  transition: all 0.3s ease;
+}
+
+.slider-arrow:hover {
+  color: #ffffff;
+  background: #e87532;
+  border-color: #e87532;
+}
+
+.slider-prev {
+  left: 25px;
+}
+
+.slider-next {
+  right: 25px;
+}
+
+/* Side Text */
+
+.slider-side-text {
+  position: absolute;
+  z-index: 4;
+  right: 12px;
+  top: 40%;
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  color: rgba(255, 255, 255, 0.65);
+  font-family: var(--font-body), sans-serif;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 3px;
+}
+
+/* =====================================
+   TABLET RESPONSIVE
+===================================== */
+
+@media (max-width: 1000px) {
+  .slider-container {
+    padding-left: 75px;
+    padding-right: 75px;
+  }
+
+  .slider-bottom {
+    gap: 20px;
+  }
+
+  .slider-company {
+    min-width: 190px;
+  }
+
+  .slider-arrow {
+    width: 42px;
+    height: 42px;
+  }
+}
+
+/* =====================================
+   MOBILE RESPONSIVE
+===================================== */
+
+@media (max-width: 768px) {
+  .home-hero-slider {
+    min-height: 750px;
+    height: 90vh;
+    max-height: 850px;
+  }
+
+  .slider-container {
+    padding: 130px 30px 35px;
+  }
+
+  .slider-content h1 {
+    font-size: 45px;
+    letter-spacing: -1.5px;
+  }
+
+  .slider-content > p {
+    font-size: 15px;
+  }
+
+  .slider-label {
+    font-size: 10px;
+    letter-spacing: 1.5px;
+  }
+
+  .slider-bottom {
+    flex-wrap: wrap;
+    margin-top: 60px;
+    gap: 20px;
+  }
+
+  .slider-company {
+    width: 100%;
+  }
+
+  .slider-progress {
+    max-width: 75%;
+  }
+
+  .slider-side-text {
+    display: none;
+  }
+
+  .slider-prev {
+    left: auto;
+    right: 82px;
+    top: auto;
+    bottom: 25px;
+    transform: none;
+  }
+
+  .slider-next {
+    right: 25px;
+    top: auto;
+    bottom: 25px;
+    transform: none;
+  }
+}
+
+/* SMALL MOBILE */
+
+@media (max-width: 480px) {
+  .home-hero-slider {
+    min-height: 720px;
+  }
+
+  .slider-container {
+    padding: 120px 22px 35px;
+  }
+
+  .slider-content h1 {
+    font-size: 36px;
+    line-height: 1.2;
+  }
+
+  .slider-content > p {
+    font-size: 14px;
+    line-height: 1.7;
+  }
+
+  .slider-label {
+    font-size: 9px;
+    gap: 8px;
+  }
+
+  .label-line {
+    width: 25px;
+  }
+
+  .slider-buttons {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .slider-primary-btn,
+  .slider-outline-btn {
+    width: 100%;
+  }
+
+  .slider-bottom {
+    margin-top: 50px;
+  }
+
+  .slider-company span {
+    font-size: 9px;
+  }
+
+  .slider-arrow {
+    width: 38px;
+    height: 38px;
+    font-size: 19px;
+  }
+
+  .slider-prev {
+    right: 70px;
+  }
+
+  .slider-next {
+    right: 22px;
+  }
+}
+
+/* Reduced Motion Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+  .slider-content,
+  .slider-image,
+  .hero-slide-img,
+  .progress-active .progress-fill {
+    animation: none;
+    transition: none;
+  }
+
+  .progress-active .progress-fill {
+    transform: scaleX(1);
+  }
+}

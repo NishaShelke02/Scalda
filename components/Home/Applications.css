@@ -1,0 +1,536 @@
+
+/* =====================================================
+   SCALDA ADHESIVES - APPLICATIONS
+   Premium Industrial Motion & Card Effects
+===================================================== */
+
+:root {
+  --scalda-navy: #1b2b59;
+  --scalda-orange: #e87532;
+  --scalda-grey: #788297;
+}
+
+/* =====================================================
+   SECTION
+===================================================== */
+
+.applications-section {
+  position: relative;
+  width: 100%;
+  padding: 100px 0;
+  margin: 0;
+ 
+  overflow: hidden;
+  isolation: isolate;
+  box-sizing: border-box;
+}
+
+/* BACKGROUND DECORATION */
+
+.applications-section::before {
+  content: "";
+  position: absolute;
+  top: -180px;
+  right: -150px;
+  width: 420px;
+  height: 420px;
+  border: 1px solid rgba(232, 117, 50, 0.10);
+  border-radius: 50%;
+  box-shadow:
+    0 0 0 45px rgba(232, 117, 50, 0.025),
+    0 0 0 90px rgba(232, 117, 50, 0.018);
+  z-index: -1;
+  pointer-events: none;
+}
+
+.applications-section::after {
+  content: "";
+  position: absolute;
+  bottom: -200px;
+  left: -160px;
+  width: 420px;
+  height: 420px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(27, 43, 89, 0.055),
+    transparent 70%
+  );
+  z-index: -1;
+  pointer-events: none;
+}
+
+.applications-container {
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: 0;
+  position: relative;
+  z-index: 1;
+  box-sizing: border-box;
+}
+
+/* =====================================================
+   SECTION HEADING
+===================================================== */
+
+.applications-heading {
+  width: 100%;
+  max-width: none;
+  margin: 0 0 55px;
+  padding: 0;
+  text-align: center;
+}
+.applications-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--scalda-orange);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 3px;
+  margin-bottom: 17px;
+}
+
+.applications-label::before,
+.applications-label::after {
+  content: "";
+  width: 25px;
+  height: 2px;
+  background: var(--scalda-orange);
+}
+
+.applications-heading h2 {
+  color: var(--scalda-navy);
+  font-size: clamp(32px, 4vw, 46px);
+  font-weight: 800;
+  line-height: 1.2;
+  margin: 0 0 20px;
+}
+
+.applications-heading h2 span {
+  color: var(--scalda-orange);
+}
+
+.applications-heading p {
+  color: var(--scalda-grey);
+  font-size: 15px;
+  line-height: 1.9;
+  margin: 0;
+}
+
+/* =====================================================
+   APPLICATION GRID
+===================================================== */
+
+.applications-grid {
+  display: grid;
+  width: 100%;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 25px;
+  perspective: 1400px;
+  padding: 0;
+  margin: 0;
+  box-sizing: border-box;
+}
+
+/* =====================================================
+   APPLICATION CARD
+===================================================== */
+
+.application-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  background: #ffffff;
+  border: 1px solid #e8edf4;
+  border-radius: 12px;
+  overflow: hidden;
+  isolation: isolate;
+
+  box-shadow: 0 8px 28px rgba(27, 43, 89, 0.045);
+
+  transition:
+    transform 0.55s cubic-bezier(.2, .8, .2, 1),
+    box-shadow 0.55s ease,
+    border-color 0.4s ease;
+}
+
+/* TOP ORANGE LINE */
+
+.application-card::before {
+  content: "";
+  position: absolute;
+  z-index: 5;
+  top: 0;
+  left: 0;
+  width: 0;
+  height: 4px;
+  background: linear-gradient(
+    90deg,
+    var(--scalda-orange),
+    #ffad76
+  );
+  transition: width 0.55s ease;
+}
+
+/* GLOWING CIRCLE */
+
+.application-card::after {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  right: -95px;
+  bottom: -110px;
+  width: 210px;
+  height: 210px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(232, 117, 50, 0.13),
+    rgba(232, 117, 50, 0.025) 55%,
+    transparent 72%
+  );
+  transition:
+    transform 0.65s ease,
+    opacity 0.5s ease;
+  pointer-events: none;
+}
+
+/* CARD HOVER */
+
+.application-card:hover {
+  transform: translateY(-12px) rotateX(2deg);
+  border-color: rgba(232, 117, 50, 0.42);
+  box-shadow: 0 25px 55px rgba(27, 43, 89, 0.12);
+}
+
+.application-card:hover::before {
+  width: 100%;
+}
+
+.application-card:hover::after {
+  transform: scale(1.5);
+}
+
+/* =====================================================
+   APPLICATION IMAGE
+===================================================== */
+
+.application-image {
+  position: relative;
+  height: 235px;
+  overflow: hidden;
+  background: #e9edf3;
+}
+
+/* NEXT IMAGE CLASS */
+
+.application-photo {
+  object-fit: cover;
+  transition: transform 0.8s cubic-bezier(.2, .8, .2, 1);
+}
+
+.application-card:hover .application-photo {
+  transform: scale(1.09);
+}
+
+/* IMAGE OVERLAY */
+
+.application-image::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(
+    180deg,
+    rgba(14, 28, 58, 0.04) 0%,
+    rgba(14, 28, 58, 0.12) 45%,
+    rgba(14, 28, 58, 0.65) 100%
+  );
+  transition: background 0.5s ease;
+  pointer-events: none;
+}
+
+.application-card:hover .application-image::after {
+  background: linear-gradient(
+    180deg,
+    rgba(14, 28, 58, 0.02),
+    rgba(14, 28, 58, 0.55)
+  );
+}
+
+/* IMAGE SHINE */
+
+.application-image::before {
+  content: "";
+  position: absolute;
+  z-index: 2;
+  top: 0;
+  left: -100%;
+  width: 55%;
+  height: 100%;
+  background: linear-gradient(
+    110deg,
+    transparent,
+    rgba(255, 255, 255, 0.18),
+    transparent
+  );
+  transform: skewX(-20deg);
+  transition: left 0.8s ease;
+  pointer-events: none;
+}
+
+.application-card:hover .application-image::before {
+  left: 150%;
+}
+
+/* =====================================================
+   NUMBER
+===================================================== */
+
+.application-number {
+  position: absolute;
+  z-index: 3;
+  top: 19px;
+  left: 19px;
+  display: grid;
+  place-items: center;
+  width: 43px;
+  height: 43px;
+  color: #ffffff;
+  background: rgba(27, 43, 89, 0.80);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 8px;
+  backdrop-filter: blur(8px);
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  transition: all 0.4s ease;
+}
+
+.application-card:hover .application-number {
+  color: #ffffff;
+  background: var(--scalda-orange);
+  border-color: var(--scalda-orange);
+  transform: translateY(-4px) rotate(-5deg);
+}
+
+/* =====================================================
+   CATEGORY BADGE
+===================================================== */
+
+.application-category {
+  position: absolute;
+  z-index: 3;
+  right: 16px;
+  bottom: 16px;
+  padding: 9px 13px;
+  color: #ffffff;
+  background: rgba(27, 43, 89, 0.88);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 5px;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  backdrop-filter: blur(8px);
+  transition: all 0.4s ease;
+}
+
+.application-card:hover .application-category {
+  background: var(--scalda-orange);
+  border-color: var(--scalda-orange);
+  transform: translateY(-4px);
+}
+
+/* =====================================================
+   CARD CONTENT
+===================================================== */
+
+.application-content {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: 27px 26px 24px;
+}
+
+.application-content h3 {
+  color: var(--scalda-navy);
+  font-size: 19px;
+  font-weight: 800;
+  line-height: 1.45;
+  margin: 0 0 13px;
+  transition:
+    color 0.35s ease,
+    transform 0.35s ease;
+}
+
+.application-card:hover .application-content h3 {
+  color: var(--scalda-orange);
+  transform: translateX(3px);
+}
+
+.application-content p {
+  color: var(--scalda-grey);
+  font-size: 13px;
+  line-height: 1.9;
+  margin: 0 0 25px;
+}
+
+/* =====================================================
+   CARD BOTTOM
+===================================================== */
+
+.application-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: auto;
+  padding-top: 17px;
+  border-top: 1px solid #edf0f5;
+}
+
+.application-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--scalda-orange);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+  text-decoration: none;
+  transition: all 0.3s ease;
+}
+
+.application-link:hover {
+  color: var(--scalda-navy);
+  gap: 13px;
+}
+
+.application-link span {
+  font-size: 17px;
+  transition: transform 0.3s ease;
+}
+
+.application-link:hover span {
+  transform: translate(3px, -3px);
+}
+
+/* ROUND ARROW */
+
+.application-arrow {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 36px;
+  height: 36px;
+  color: var(--scalda-navy);
+  background: #f2f4f8;
+  border-radius: 50%;
+  font-size: 19px;
+  text-decoration: none;
+  transition: all 0.4s ease;
+}
+
+.application-card:hover .application-arrow {
+  color: #ffffff;
+  background: var(--scalda-orange);
+  transform: translate(4px, -4px);
+}
+
+/* =====================================================
+   CALL TO ACTION   
+===================================================== */
+
+
+
+
+/* =====================================================
+   RESPONSIVE
+===================================================== */
+
+@media (max-width: 1024px) {
+  .applications-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+  }
+}
+
+@media (max-width: 768px) {
+  .applications-section {
+    padding: 75px 0;
+  }
+
+  .applications-heading {
+    margin-bottom: 40px;
+  }
+
+  .application-card {
+    min-height: 0;
+  }
+
+  .applications-cta {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 32px 25px;
+    margin-top: 45px;
+  }
+
+  .applications-cta-btn {
+    width: 100%;
+  }
+}
+
+@media (max-width: 550px) {
+  .applications-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .application-image {
+    height: 230px;
+  }
+
+  .application-content {
+    padding: 23px 20px;
+  }
+
+  .application-content h3 {
+    font-size: 18px;
+  }
+
+  .applications-heading h2 {
+    font-size: 32px;
+  }
+}
+
+/* =====================================================
+   REDUCED MOTION
+===================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .application-card,
+  .application-card::before,
+  .application-card::after,
+  .application-photo,
+  .application-image::before,
+  .application-image::after,
+  .application-number,
+  .application-category,
+  .application-content h3,
+  .application-link,
+  .application-link span,
+  .application-arrow,
+  .applications-cta,
+  .applications-cta::before,
+  .applications-cta-btn,
+  .applications-cta-btn span,
+  .reveal-up {
+    animation: none !important;
+    transition: none !important;
+  }
+}
