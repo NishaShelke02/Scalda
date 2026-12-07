@@ -50,7 +50,7 @@ export default function Navbar() {
           onClick={closeMenu}
         >
           <Image
-            src="/logo.png"
+            src="/Final logo.png"
             alt="Scalda Adhesives Pvt. Ltd. Logo"
             width={200}
             height={75}
